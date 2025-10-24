@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Windows 11 Simulator</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preload" href="click.mp3" as="audio" />
+</head>
+<body>
+  <div class="os-container">
+    <!-- Desktop -->
+    <div class="desktop" id="desktop">
+      <div class="desktop-icon" data-app="simulator" id="simulator-icon">
+        <img src="https://img.icons8.com/fluency/48/folder-invoices.png" alt="Simulador_OS-main">
+        <span>Simulador_OS-main</span>
+      </div>
+
+      <div class="desktop-icon" data-app="recycle" id="recycle-icon">
+        <img src="https://img.icons8.com/windows/48/trash.png" alt="Lixeira">
+        <span>Lixeira</span>
+      </div>
+    </div>
+
+    <!-- Taskbar -->
+    <div class="taskbar">
+      <button class="start-button" id="start-button" title="Iniciar">
+        <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'><path d='M3 5.25h7.5v7.5H3v-7.5zm0 8.25h7.5v7.5H3v-7.5zm8.25-8.25H21v7.5h-9.75v-7.5zm0 8.25H21v7.5h-9.75v-7.5z'/></svg>" alt="Iniciar">
+      </button>
+
+      <div class="taskbar-center">
+        <div class="taskbar-fixed-icons">
+          <button class="tb-icon" data-app="folder" title="Explorador de Arquivos">
+            <img src="https://img.icons8.com/fluency/28/folder-invoices.png" alt="Explorer">
+          </button>
+          <button class="tb-icon" data-app="edge" title="Microsoft Edge">
+            <img src="https://img.icons8.com/fluency/28/ms-edge.png" alt="Edge">
+          </button>
+          <button class="tb-icon" data-app="chrome" title="Google Chrome">
+            <img src="https://img.icons8.com/fluency/28/google-chrome.png" alt="Chrome">
+          </button>
+          <button class="tb-icon" data-app="vscode" title="Visual Studio Code">
+            <img src="https://img.icons8.com/fluency/28/visual-studio-code-2019.png" alt="VS Code">
+          </button>
+          <button class="tb-icon" data-app="store" title="Microsoft Store">
+            <img src="https://img.icons8.com/fluency/28/microsoft-store.png" alt="Store">
+          </button>
+          <button class="tb-icon" data-app="settings" title="Configurações">
+            <img src="https://img.icons8.com/fluency/28/settings.png" alt="Configurações">
+          </button>
+        </div>
+
+        <div class="running-apps" id="running-apps"></div>
+      </div>
+
+      <div class="system-tray">
+        <div class="tray-icons">
+          <img src="https://img.icons8.com/ios-filled/16/ffffff/wifi.png" alt="Wi-Fi" title="Wi-Fi">
+          <img src="https://img.icons8.com/ios-filled/16/ffffff/high-volume.png" alt="Volume" title="Volume">
+        </div>
+        <div class="clock" id="clock" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Templates -->
+  <template id="window-template">
+    <div class="window" tabindex="-1">
+      <div class="title-bar">
+        <span class="title">App</span>
+        <div class="controls">
+          <button class="minimize" title="Minimizar">_</button>
+          <button class="maximize" title="Maximizar">▢</button>
+          <button class="close" title="Fechar">✕</button>
+        </div>
+      </div>
+      <div class="content"></div>
+      <div class="resize-handle" aria-hidden="true"></div>
+    </div>
+  </template>
+
+  <template id="start-menu-template">
+    <div id="start-menu" class="start-menu" role="dialog" aria-label="Menu Iniciar">
+      <div class="search">
+        <input type="text" placeholder="Digite para pesquisar..." id="start-search" aria-label="Pesquisar">
+      </div>
+      <div class="pinned">
+        <div class="section-title">Fixados</div>
+        <div class="apps-grid">
+          <div class="app" data-app="notepad"><img src="https://img.icons8.com/fluency/40/notepad.png" alt=""><span>Bloco de Notas</span></div>
+          <div class="app" data-app="calculator"><img src="https://img.icons8.com/fluency/40/calculator.png" alt=""><span>Calculadora</span></div>
+          <div class="app" data-app="edge"><img src="https://img.icons8.com/fluency/40/ms-edge.png" alt=""><span>Edge</span></div>
+          <div class="app" data-app="vscode"><img src="https://img.icons8.com/fluency/40/visual-studio-code-2019.png" alt=""><span>VS Code</span></div>
+          <div class="app" data-app="settings"><img src="https://img.icons8.com/fluency/40/settings.png" alt=""><span>Configurações</span></div>
+          <div class="app" data-app="weather"><img src="https://img.icons8.com/fluency/40/partly-cloudy-day.png" alt=""><span>Clima</span></div>
+        </div>
+      </div>
+    </div>
+  </template>
+
+  <script src="script.js"></script>
+</body>
+</html>

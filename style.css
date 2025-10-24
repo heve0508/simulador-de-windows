@@ -1,0 +1,127 @@
+/* Reset e básicos */
+* { margin:0; padding:0; box-sizing:border-box; font-family:"Segoe UI Variable","Segoe UI",system-ui,Arial,sans-serif; user-select:none; }
+html,body{height:100%;width:100%;overflow:hidden;color:#fff;}
+
+/* Wallpaper online (mantive um link de alta res usado antes) */
+body{
+  background-image:
+    linear-gradient(180deg, rgba(12,8,30,0.45), rgba(12,8,30,0.45)),
+    url("https://images.unsplash.com/photo-1503264116251-35a269479413?auto=format&fit=crop&w=1920&q=80");
+  background-size:cover;
+  background-position:center;
+  background-repeat:no-repeat;
+}
+
+/* Desktop area */
+#desktop{position:absolute;inset:0;display:flex;flex-wrap:wrap;align-content:flex-start;padding:20px;gap:16px;height:calc(100% - 90px);}
+
+/* Desktop icons */
+.desktop-icon{width:92px;text-align:center;color:#fff;font-size:12px;border-radius:8px;padding:8px 6px;transition:.18s;cursor:pointer;}
+.desktop-icon:hover{background:rgba(255,255,255,.06);transform:translateY(-4px);}
+.desktop-icon.selected{background:rgba(255,255,255,.12);outline:1px solid rgba(255,255,255,.08);}
+.desktop-icon img{width:48px;height:48px;display:block;margin:0 auto 6px;filter:drop-shadow(0 6px 12px rgba(0,0,0,.6));}
+
+/* Taskbar (vidro/transparente) */
+.taskbar{
+  position:fixed;
+  bottom:12px;
+  left:50%;
+  transform:translateX(-50%);
+  height:64px;
+  padding:8px 18px;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  z-index:5000;
+  border-radius:34px;
+  background:rgba(255,255,255,0.04);        /* quase transparente */
+  backdrop-filter: blur(14px) saturate(120%); /* vidro */
+  -webkit-backdrop-filter: blur(14px) saturate(120%);
+  box-shadow:0 8px 40px rgba(0,0,0,.55);
+  border:1px solid rgba(255,255,255,0.06);
+}
+
+/* Start button */
+.start-button{width:46px;height:46px;background:transparent;border:none;border-radius:10px;display:flex;align-items:center;justify-content:center;transition:.18s;cursor:pointer;}
+.start-button img{width:18px;height:18px;filter:brightness(10) invert(1);}
+.start-button:hover{background:rgba(255,255,255,.06);}
+
+/* Center area without grey panel behind icons */
+.taskbar-center{display:flex;align-items:center;justify-content:center;gap:14px;flex:1;min-width:360px;}
+.taskbar-fixed-icons{display:flex;gap:10px;align-items:center;}
+.tb-icon{width:46px;height:46px;border-radius:10px;background:transparent;border:none;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:.12s;padding:2px;}
+.tb-icon img{width:26px;height:26px;}
+.tb-icon:hover{background:rgba(255,255,255,.05);transform:translateY(-3px);}
+
+/* Running apps - transparent, sem faixa cinza */
+.running-apps{display:flex;align-items:center;gap:10px;}
+.running-app-icon{width:40px;height:40px;border-radius:8px;overflow:hidden;cursor:pointer;transition:.15s;padding:2px;background:transparent;display:flex;align-items:center;justify-content:center;}
+.running-app-icon img{width:100%;height:100%;object-fit:cover;}
+.running-app-icon:hover{transform:scale(1.06);background:rgba(255,255,255,.03);}
+
+/* Tray e relógio (sem ícone de bateria) */
+.system-tray{display:flex;align-items:center;gap:12px;}
+.tray-icons img{width:16px;height:16px;filter:brightness(0) invert(1);opacity:.95;}
+.clock{font-weight:500;font-size:13px;color:#fff;min-width:90px;text-align:right;line-height:1;}
+
+/* Janela */
+.window{position:absolute;width:760px;height:520px;background:linear-gradient(180deg,#ffffff,#f7f7f7);border-radius:10px;color:#111;overflow:hidden;box-shadow:0 24px 80px rgba(0,0,0,.6);display:flex;flex-direction:column;z-index:100;animation:fadeIn .18s ease;}
+@keyframes fadeIn{from{opacity:0;transform:scale(0.98);}to{opacity:1;transform:scale(1);}}
+
+/* maximized */
+.window.maximized{width:calc(100% - 0px) !important;height:calc(100% - 88px) !important;top:0 !important;left:0 !important;border-radius:0 !important;}
+
+/* Title bar (Windows blue) with subtle translucency */
+.title-bar{height:40px;background:linear-gradient(180deg,#0078d4,#006bb3);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 12px;cursor:move;backdrop-filter:blur(2px);}
+.title-bar .title{font-weight:600;font-size:13px;}
+.controls{display:flex;gap:8px;}
+.controls button{width:36px;height:28px;border:none;border-radius:6px;background:transparent;color:#fff;font-weight:700;cursor:pointer;transition:.12s;display:inline-flex;align-items:center;justify-content:center;}
+.controls button:hover{background:rgba(255,255,255,.08);}
+.controls .close:hover{background:#e81123;}
+
+/* Conteúdo da janela */
+.content{flex:1;overflow:auto;padding:12px;background:rgba(0,0,0,0.02);}
+
+/* Resize handle */
+.resize-handle{position:absolute;right:8px;bottom:8px;width:18px;height:18px;cursor:se-resize;opacity:.25;}
+
+/* Start menu */
+.start-menu{position:fixed;bottom:86px;left:12px;width:520px;height:520px;background:rgba(18,18,18,.7);backdrop-filter:blur(16px) saturate(120%);-webkit-backdrop-filter:blur(16px);color:#fff;border-radius:14px;display:none;flex-direction:column;padding:12px;z-index:6000;box-shadow:0 16px 60px rgba(0,0,0,.6);border:1px solid rgba(255,255,255,0.04);}
+.start-menu .search input{width:100%;padding:12px 14px;border-radius:10px;border:none;outline:none;background:rgba(255,255,255,.06);color:#fff;font-size:14px;}
+.pinned{margin-top:12px;flex:1;}
+.apps-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;}
+.app{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px;border-radius:10px;cursor:pointer;transition:.12s;}
+.app:hover{background:rgba(255,255,255,.04);}
+.app img{width:40px;height:40px;}
+
+/* Notepad */
+.notepad-textarea{width:100%;height:100%;border:none;outline:none;resize:none;background:transparent;font-family:Consolas,monospace;color:#111;font-size:14px;}
+
+/* Calculator */
+.calculator{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;}
+.calc-display{grid-column:1/-1;padding:12px;background:#fff;border-radius:8px;text-align:right;font-size:20px;color:#111;}
+.calc-btn{background:#f2f2f2;border:none;border-radius:8px;padding:12px;font-size:16px;cursor:pointer;transition:.12s;}
+.calc-btn:hover{background:#e8e8e8;}
+
+/* Folder items */
+.folder-items{display:grid;grid-template-columns:repeat(auto-fill,minmax(90px,1fr));gap:10px;}
+.folder-item{text-align:center;padding:6px;border-radius:6px;transition:.12s;}
+.folder-item:hover{background:rgba(0,0,0,.04);}
+
+/* VS Code simplified style */
+.vscode-editor{display:flex;flex-direction:column;height:100%;}
+.vscode-toolbar{display:flex;align-items:center;gap:8px;padding:8px;background:#f3f3f3;border-bottom:1px solid rgba(0,0,0,.06);}
+.vscode-textarea{flex:1;margin:10px;padding:12px;border-radius:6px;border:1px solid #ddd;background:#1e1e1e;color:#dcdcdc;font-family:Consolas,monospace;font-size:13px;line-height:1.45;resize:none;}
+
+/* Output area for run preview */
+#vsc-output{height:180px;border-top:1px solid #ddd;background:#fff;display:none;}
+
+/* Scrollbar */
+::-webkit-scrollbar{width:10px;height:10px;}
+::-webkit-scrollbar-thumb{background:rgba(0,0,0,.35);border-radius:6px;}
+
+/* Responsividade */
+@media(max-width:900px){
+  .start-menu{left:6px;right:6px;width:auto;}
+  .taskbar{padding:8px 12px;}
+}
